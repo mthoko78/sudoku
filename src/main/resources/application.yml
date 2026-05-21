@@ -1,0 +1,40 @@
+server:
+  port: 8437
+  ssl:
+    key-store: src/main/resources/ufedsapp1v.standardbank.co.za.p12
+    key-store-password: ${KEYSTORE_PASSWORD}
+    key-store-type: PKCS12
+    trust-store: src/main/resources/Feds-Simplification-CA-Trust-Store.p12
+    trust-store-password: ${TRUSTSTORE_PASSWORD}
+    trust-store-type: PKCS12
+    client-auth: none
+    enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, env, refresh
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+    env:
+      show-values: ALWAYS
+  info:
+    env:
+      enabled: true
+
+spring:
+  application:
+    name: @project.name@
+    version: @project.version@
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+default-properties:
+  default-timezone: "Africa/Johannesburg"

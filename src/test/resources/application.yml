@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: sudoku
+    version: 1.0.0-SNAPSHOT
+
+default-properties:
+  default-timezone: "Africa/Johannesburg"
